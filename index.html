@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python & DSA Quick Reference</title>
+    <style>
+        /* --- Basic Setup & Color Scheme --- */
+        :root {
+            --bg-color: #2c3e50; /* Dark Slate Blue */
+            --text-color: #ecf0f1; /* Light Gray */
+            --box-bg-color: #34495e; /* Lighter Slate Blue */
+            --header-color: #1abc9c; /* Turquoise */
+            --code-bg-color: #2c3e50; /* Same as main background */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- Page Layout & Containers --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--header-color);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--header-color);
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column for mobile */
+            gap: 40px;
+        }
+
+        /* --- Topic Box Styling --- */
+        .topic-box {
+            background-color: var(--box-bg-color);
+            border: 1px solid var(--header-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .topic-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .topic-box h3 {
+            color: var(--header-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        /* --- Code Block Styling --- */
+        pre {
+            background-color: var(--code-bg-color);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid var(--header-color);
+        }
+
+        code {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95em;
+            color: #ffffff;
+        }
+        
+        /* --- Responsive Design --- */
+        @media (min-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr; /* Two columns for larger screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Python & DSA Quick Reference 🐍</h1>
+        </header>
+
+        <div class="main-content">
+            <section id="python-topics">
+                <h2>Python Core Concepts</h2>
+
+                <div class="topic-box">
+                    <h3>Variables & Data Types</h3>
+                    <p>A variable is a container for storing a value. Python has various data types like Integers (`int`), Floats (`float`), Strings (`str`), and Booleans (`bool`).</p>
+                    <pre><code># String
+name = "Alice"
+
+# Integer
+age = 30
+
+# Float
+height = 5.9
+
+# Boolean
+is_student = True
+
+print(f"{name} is {age} years old.")</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Lists</h3>
+                    <p>A list is an ordered and mutable (changeable) collection of items. Lists are defined with square brackets `[]`.</p>
+                    <pre><code># Creating a list
+fruits = ["apple", "banana", "cherry"]
+
+# Accessing an item
+print(fruits[1])  # Output: banana
+
+# Adding an item
+fruits.append("orange")
+
+# Changing an item
+fruits[0] = "kiwi"
+print(fruits)  # Output: ['kiwi', 'banana', 'cherry', 'orange']</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Dictionaries</h3>
+                    <p>A dictionary is an unordered collection of key-value pairs. They are mutable and defined with curly braces `{}`.</p>
+                    <pre><code># Creating a dictionary
+person = {
+    "name": "Bob",
+    "age": 25,
+    "city": "New York"
+}
+
+# Accessing a value by key
+print(person["name"])  # Output: Bob
+
+# Adding a new key-value pair
+person["email"] = "bob@example.com"
+print(person)</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Conditional Statements (if/elif/else)</h3>
+                    <p>These statements allow you to execute code blocks based on whether a condition is true or false.</p>
+                    <pre><code>temperature = 25
+
+if temperature > 30:
+    print("It's a hot day!")
+elif temperature > 20:
+    print("It's a nice day.")
+else:
+    print("It's a bit cold.")
+# Output: It's a nice day.</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Loops (for / while)</h3>
+                    <p>Loops are used to iterate over a sequence (like a list) or execute a block of code repeatedly as long as a condition is true.</p>
+                    <pre><code># For loop (iterating over a list)
+colors = ["red", "green", "blue"]
+for color in colors:
+    print(color)
+
+# While loop
+count = 0
+while count < 3:
+    print(f"Count is {count}")
+    count += 1</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Functions</h3>
+                    <p>A function is a reusable block of code that performs a specific task. It is defined using the `def` keyword.</p>
+                    <pre><code># Defining a function
+def greet(name):
+    return f"Hello, {name}!"
+
+# Calling the function
+message = greet("Charlie")
+print(message)  # Output: Hello, Charlie!</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Classes & Objects (OOP)</h3>
+                    <p>A class is a blueprint for creating objects. An object is an instance of a class, with its own attributes (variables) and methods (functions).</p>
+                    <pre><code>class Dog:
+    # Constructor
+    def __init__(self, name):
+        self.name = name
+
+    # Method
+    def bark(self):
+        return f"{self.name} says woof!"
+
+# Creating an object (instance)
+my_dog = Dog("Buddy")
+print(my_dog.bark())  # Output: Buddy says woof!</code></pre>
+                </div>
+
+            </section>
+
+            <section id="dsa-topics">
+                <h2>Data Structures & Algorithms (DSA)</h2>
+
+                <div class="topic-box">
+                    <h3>Arrays (via Lists)</h3>
+                    <p>An array is a collection of items stored at contiguous memory locations. In Python, lists can be used as dynamic arrays.</p>
+                    <pre><code># Python lists serve as dynamic arrays
+my_array = [10, 20, 30, 40, 50]
+
+# Access element by index
+print(my_array[2])  # Output: 30
+
+# Length of the array
+print(len(my_array)) # Output: 5</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Linked Lists</h3>
+                    <p>A linked list is a linear data structure where elements are not stored at contiguous memory locations. Each element (node) points to the next.</p>
+                    <pre><code># Basic Node class for a Linked List
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Creating nodes
+node1 = Node("A")
+node2 = Node("B")
+node3 = Node("C")
+
+# Linking them: A -> B -> C
+node1.next = node2
+node2.next = node3
+
+# Traverse the list
+current = node1
+while current:
+    print(current.data, end=" -> ")
+    current = current.next
+# Output: A -> B -> C -> </code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Stack (LIFO)</h3>
+                    <p>A stack is a linear data structure that follows the Last-In, First-Out (LIFO) principle. Python lists can easily implement a stack using `append()` for push and `pop()` for pop.</p>
+                    <pre><code>stack = []
+
+# Push items (append)
+stack.append("Book 1")
+stack.append("Book 2")
+stack.append("Book 3")
+print(f"Stack: {stack}")
+
+# Pop an item (removes the last one)
+removed_item = stack.pop()
+print(f"Popped: {removed_item}")  # Output: Popped: Book 3
+print(f"Stack now: {stack}")  # Output: ['Book 1', 'Book 2']</code></pre>
+                </div>
+                
+                <div class="topic-box">
+                    <h3>Queue (FIFO)</h3>
+                    <p>A queue follows the First-In, First-Out (FIFO) principle. It's best implemented with Python's `collections.deque` for efficient appends and pops from both ends.</p>
+                    <pre><code>from collections import deque
+
+queue = deque()
+
+# Enqueue items (add to the right)
+queue.append("Person 1")
+queue.append("Person 2")
+queue.append("Person 3")
+print(f"Queue: {queue}")
+
+# Dequeue an item (remove from the left)
+served_person = queue.popleft()
+print(f"Served: {served_person}") # Output: Served: Person 1
+print(f"Queue now: {queue}") # Output: deque(['Person 2', 'Person 3'])</code></pre>
+                </div>
+                
+                <div class="topic-box">
+                    <h3>Hash Tables (via Dictionaries)</h3>
+                    <p>A hash table stores data in an associative manner using key-value pairs. Python's dictionaries are a powerful built-in implementation of hash tables.</p>
+                    <pre><code># Dictionaries are Python's hash tables
+phone_book = {}
+
+# Add entries
+phone_book["Alice"] = "555-1234"
+phone_book["Bob"] = "555-5678"
+
+# Retrieve an entry by key
+print(phone_book["Alice"]) # Output: 555-1234
+
+# Check for existence
+print("Charlie" in phone_book) # Output: False</code></pre>
+                </div>
+
+                <div class="topic-box">
+                    <h3>Sorting Algorithm (Bubble Sort)</h3>
+                    <p>Sorting algorithms arrange elements in a certain order. Bubble Sort is a simple algorithm that repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.</p>
+                    <pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                # Swap elements
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+my_list = [64, 34, 25, 12, 22]
+print(bubble_sort(my_list))
+# Output: [12, 22, 25, 34, 64]</code></pre>
+                </div>
+                
+                <div class="topic-box">
+                    <h3>Searching Algorithm (Binary Search)</h3>
+                    <p>Binary Search is an efficient algorithm for finding an item from a **sorted** list. It works by repeatedly dividing the search interval in half.</p>
+                    <pre><code>def binary_search(arr, target):
+    low, high = 0, len(arr) - 1
+    
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return f"Found at index {mid}"
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return "Target not found"
+
+sorted_list = [2, 5, 8, 12, 16, 23, 38]
+print(binary_search(sorted_list, 16))
+# Output: Found at index 4</code></pre>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
